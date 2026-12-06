@@ -1,7 +1,7 @@
 {
   "name": "iris-studio",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "irisRepo": "gio5567/iris-studio",
   "type": "module",
   "scripts": {

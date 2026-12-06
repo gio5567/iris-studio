@@ -126,6 +126,12 @@ export interface IrisItem {
   geometry: IrisGeometry
   adjustments: Adjustments
   healPatches: HealPatch[]
+  /**
+   * true zodra "Automatisch verbeteren" een keer is toegepast (vanzelf bij het
+   * openen van stap 3, of met de knop). Daarna gebeurt het niet meer vanzelf,
+   * zodat "Alles terugzetten" ook echt terugzet.
+   */
+  autoEnhanced?: boolean
 }
 
 // ---------------------------------------------------------------------------

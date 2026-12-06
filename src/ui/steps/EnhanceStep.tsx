@@ -101,12 +101,23 @@ export function EnhancePanel() {
     const next = autoAdjustments(assets.getRaster(current.photoId), current.geometry, iso, irisSampleSource(current))
     updateActiveIris((i) => {
       i.adjustments = next
+      i.autoEnhanced = true
     })
   }
+
+  // De eerste keer dat een iris in deze stap komt, verbetert het programma hem
+  // vanzelf: zonder bewerking oogt een irisfoto flets en minder scherp.
+  const irisId = iris?.id
+  // Niet als er al iets is ingesteld (een project van voor deze functie).
+  const needsAuto = !!iris && !iris.autoEnhanced && !changed
+  useEffect(() => {
+    if (needsAuto) auto()
+  }, [irisId, needsAuto]) // eslint-disable-line
 
   const reset = () =>
     updateActiveIris((i) => {
       i.adjustments = defaultAdjustments()
+      i.autoEnhanced = true
     })
 
   return (
@@ -116,17 +127,18 @@ export function EnhancePanel() {
       {a && (
         <>
           <Section title="Snel beginnen">
+            <Note>Het programma heeft deze iris al automatisch verbeterd. Met de regelaars hieronder stelt u het resultaat bij.</Note>
             <Button
               wide
               variant="primary"
               onClick={auto}
               help={
-                'Het programma bekijkt uw iris en kiest zelf een goed beginpunt: overal even licht, de juiste helderheid, ' +
+                'Laat het programma opnieuw zelf een goed beginpunt kiezen: overal even licht, de juiste helderheid, ' +
                 'sprekende vezels en kleur, en zo scherp als de foto toelaat. ' +
                 'Daarna kunt u met de regelaars hieronder verder bijstellen.'
               }
             >
-              Automatisch verbeteren
+              Opnieuw automatisch verbeteren
             </Button>
             {iso !== undefined && iso >= 800 && (
               <Note>Deze foto is gemaakt met ISO {iso}. Daarbij hoort meer korrel; "Automatisch verbeteren" haalt daarom extra ruis weg.</Note>
