@@ -16,6 +16,7 @@ const MIME = {
   wasm: 'application/wasm',
   svg: 'image/svg+xml',
   png: 'image/png',
+  jpg: 'image/jpeg',
   json: 'application/json',
 }
 

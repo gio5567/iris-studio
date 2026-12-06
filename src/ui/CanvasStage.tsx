@@ -63,14 +63,27 @@ export function CanvasStage() {
   }, [])
 
   // --- passend maken ---
+  // In stap 3 (Verbeteren) is alleen de iris te zien: dan de iris groot in beeld
+  // zetten in plaats van de hele foto, anders blijft er een klein rondje over.
+  const irisEllipse = step.id === 'enhance' ? iris?.geometry.iris : undefined
+  const fitTransform = useCallback((): ViewTransform | null => {
+    if (!scene || !size.width) return null
+    if (irisEllipse) {
+      const box = Math.max(irisEllipse.rx, irisEllipse.ry) * 2 * 1.2
+      const v = fitView(box, box, size.width, size.height, 24)
+      return { scale: v.scale, tx: size.width / 2 - irisEllipse.cx * v.scale, ty: size.height / 2 - irisEllipse.cy * v.scale }
+    }
+    return fitView(scene.width, scene.height, size.width, size.height, 40)
+  }, [scene, size.width, size.height, irisEllipse?.cx, irisEllipse?.cy, irisEllipse?.rx, irisEllipse?.ry]) // eslint-disable-line
+
   const fit = useCallback(() => {
-    if (!scene || !size.width) return
-    setView(fitView(scene.width, scene.height, size.width, size.height, 40))
-  }, [scene, size.width, size.height])
+    const v = fitTransform()
+    if (v) setView(v)
+  }, [fitTransform])
 
   useEffect(() => {
     fit()
-  }, [ui.fitRequest, step.mode, photo?.id, scene?.width, scene?.height, size.width > 0]) // eslint-disable-line
+  }, [ui.fitRequest, step.mode, step.id === 'enhance', photo?.id, scene?.width, scene?.height, size.width > 0]) // eslint-disable-line
 
   // --- tekenen ---
   useEffect(() => {
@@ -184,7 +197,7 @@ export function CanvasStage() {
 
   const Overlay = step.Overlay
   const empty = step.mode === 'photo' && !iris
-  const fitScale = scene && size.width ? fitView(scene.width, scene.height, size.width, size.height, 40).scale : 1
+  const fitScale = fitTransform()?.scale ?? 1
   const zoomPct = Math.round((view.scale / fitScale) * 100)
 
   return (

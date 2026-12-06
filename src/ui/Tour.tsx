@@ -45,7 +45,7 @@ const STOPS: TourStop[] = [
   },
   {
     title: 'U kunt beginnen',
-    text: 'Begin bij stap 1 en open een foto. Wilt u eerst oefenen? Klik dan in stap 1 op "Voorbeeldfoto laden": u krijgt een nagemaakt oog om alles mee uit te proberen.',
+    text: 'Begin bij stap 1 en open een foto. Wilt u eerst oefenen? Klik dan in stap 1 op "Voorbeeldfoto laden": u krijgt een foto van een oog om alles mee uit te proberen.',
   },
 ]
 

@@ -2,8 +2,8 @@
 
 import { useRef } from 'react'
 import { showError, useActiveIris, useStore, withBusy } from '../../core/store'
-import { makeDemoEye } from '../../demo/syntheticIris'
-import { ACCEPTED_EXTENSIONS, importFiles, importRaster } from '../../io'
+import demoPhotoUrl from '../../demo/voorbeeld.jpg?url'
+import { ACCEPTED_EXTENSIONS, decodeFile, importFiles, importRaster } from '../../io'
 import { StackPanel } from '../../stack/StackPanel'
 import { Button, NextStepButton, Note, Section, TextField } from '../controls'
 import './ioSteps.css'
@@ -13,10 +13,12 @@ const nextTick = () => new Promise<void>((resolve) => setTimeout(resolve, 30))
 
 async function loadDemoPhoto() {
   try {
-    await withBusy('De voorbeeldfoto wordt gemaakt…', async () => {
+    await withBusy('De voorbeeldfoto wordt geladen…', async () => {
       await nextTick()
       const count = useStore.getState().project.photos.filter((p) => p.source === 'demo').length
-      const { raster } = makeDemoEye(count)
+      // Een echte, scherpe foto van een oog (vrij te gebruiken, zie src/demo/LEESMIJ.md).
+      const blob = await (await fetch(demoPhotoUrl)).blob()
+      const { raster } = await decodeFile(new File([blob], 'voorbeeld.jpg', { type: 'image/jpeg' }))
       await importRaster(raster, { name: `Voorbeeldoog ${count + 1}`, width: raster.width, height: raster.height, bitDepth: 16, source: 'demo' })
     })
   } catch (err) {
@@ -82,7 +84,7 @@ export function ImportPanel() {
         <Button variant="primary" wide help="Kies een of meer foto's van uw computer. Het programma opent JPEG, PNG, TIFF en Canon RAW (.CR2). U kunt meerdere foto's tegelijk kiezen door Ctrl ingedrukt te houden." onClick={() => inputRef.current?.click()}>
           {count > 0 ? "Nog meer foto's kiezen" : "Foto's kiezen"}
         </Button>
-        <Button wide help="Nog geen eigen foto bij de hand? Hiermee laadt u een nagemaakt oog om het programma uit te proberen." onClick={() => void loadDemoPhoto()}>
+        <Button wide help="Nog geen eigen foto bij de hand? Hiermee laadt u een foto van een oog om het programma uit te proberen." onClick={() => void loadDemoPhoto()}>
           Voorbeeldfoto laden
         </Button>
         {count === 0 && <Note>Uw foto's blijven op deze computer. Er wordt niets naar het internet gestuurd.</Note>}
