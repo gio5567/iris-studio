@@ -1,0 +1,21 @@
+/* Stap 1 (Foto's openen) en stap 6 (Opslaan). */
+
+.io-file-input {
+  display: none;
+}
+
+.io-readout {
+  margin: 0;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.io-sharpness {
+  display: grid;
+  gap: 8px;
+}
+
+.io-export-cancel {
+  display: flex;
+  justify-content: center;
+}

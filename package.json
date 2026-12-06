@@ -1,0 +1,40 @@
+{
+  "name": "iris-studio",
+  "private": true,
+  "version": "1.0.0",
+  "irisRepo": "gio5567/iris-studio",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "test": "vitest run",
+    "release": "bun scripts/build-desktop.ts",
+    "uitgeven": "bun scripts/publish.ts",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "fast-png": "^8.0.0",
+    "fflate": "^0.8.3",
+    "immer": "^11.2.14",
+    "libraw-wasm": "^1.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "utif2": "^4.1.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.6.1",
+    "innosetup": "^6.4.1",
+    "jpeg-js": "^0.4.4",
+    "oxlint": "^1.94.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

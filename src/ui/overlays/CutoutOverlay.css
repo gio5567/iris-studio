@@ -1,0 +1,126 @@
+/* Handgrepen en penseel van stap 2 (Iris uitsnijden). */
+
+.cutout-svg {
+  --cutout-iris: var(--accent);
+  --cutout-pupil: var(--text);
+  --cutout-halo: rgba(0, 0, 0, 0.85);
+}
+
+/* Elke lijn wordt twee keer getekend: een brede donkere onderlaag en een
+   lichte lijn erop, zodat hij op elke iriskleur zichtbaar blijft. */
+.cutout-outline {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.cutout-outline.is-halo {
+  stroke: var(--cutout-halo);
+  stroke-width: 7px;
+}
+
+.cutout-outline.is-iris {
+  stroke: var(--cutout-iris);
+  stroke-width: 3px;
+}
+
+.cutout-outline.is-pupil {
+  stroke: var(--cutout-pupil);
+  stroke-width: 3px;
+  stroke-dasharray: 10 7;
+}
+
+.cutout-svg.is-passive .cutout-outline.is-halo {
+  stroke-width: 5px;
+}
+
+.cutout-svg.is-passive .cutout-outline.is-iris,
+.cutout-svg.is-passive .cutout-outline.is-pupil {
+  stroke-width: 2px;
+}
+
+.cutout-handle {
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.cutout-handle .hit {
+  fill: transparent;
+}
+
+.cutout-handle .knob {
+  stroke: var(--cutout-halo);
+  stroke-width: 3px;
+  transition: transform 0.08s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cutout-handle.is-iris .knob {
+  fill: var(--cutout-iris);
+}
+
+.cutout-handle.is-pupil .knob {
+  fill: var(--cutout-pupil);
+}
+
+.cutout-handle:hover .knob,
+.cutout-handle.is-dragging .knob {
+  transform: scale(1.25);
+}
+
+.cutout-handle .ring-halo {
+  fill: none;
+  stroke: var(--cutout-halo);
+}
+
+.cutout-handle .ring {
+  fill: none;
+  stroke: var(--cutout-iris);
+}
+
+.cutout-handle:hover .ring,
+.cutout-handle.is-dragging .ring {
+  stroke: var(--text);
+}
+
+.cutout-handle .glyph {
+  stroke: var(--cutout-halo);
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  fill: none;
+}
+
+/* Penseel: de eigen muisaanwijzer maakt plaats voor de penseelcirkel. */
+.cutout-brush-layer {
+  cursor: none;
+  touch-action: none;
+}
+
+.cutout-brush {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.cutout-brush.is-halo {
+  stroke: var(--cutout-halo);
+  stroke-width: 4px;
+}
+
+.cutout-brush.is-line {
+  stroke: var(--text);
+  stroke-width: 2px;
+}
+
+.cutout-brush.is-line.is-add {
+  stroke: var(--danger);
+}
+
+.cutout-brush.is-line.is-erase {
+  stroke: var(--success);
+}
+
+.cutout-brush.is-core {
+  stroke: var(--text);
+  stroke-width: 1.5px;
+  stroke-dasharray: 4 4;
+}

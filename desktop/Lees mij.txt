@@ -1,0 +1,30 @@
+IRIS STUDIO
+===========
+
+Een programma om irisfoto's te bewerken tot een kunstwerk.
+Het is een gewoon programma op uw eigen computer. Uw foto's gaan niet
+het internet op, en u hebt geen internet nodig om het te gebruiken.
+
+
+STARTEN EN STOPPEN
+------------------
+
+Start het programma met het pictogram "Iris Studio" op het bureaublad
+of in het startmenu. De eerste keer krijgt u een korte rondleiding.
+
+Wilt u stoppen? Sluit het venster met het kruisje.
+
+
+HANDIG OM TE WETEN
+------------------
+
+- Rechtsboven zit de knop "? Hulp" met uitleg bij elke stap.
+- Met "Ongedaan maken" draait u een vergissing altijd terug.
+- Het programma werkt op Windows 10 en Windows 11.
+
+
+WEER VERWIJDEREN
+----------------
+
+Open in Windows "Instellingen", kies "Apps" en daarna "Geinstalleerde apps".
+Zoek "Iris Studio" en kies "Verwijderen".

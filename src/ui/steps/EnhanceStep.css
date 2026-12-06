@@ -1,0 +1,14 @@
+/* Stap 3 "Verbeteren". */
+
+/* De knop "Voor / na" wordt ingedrukt gehouden: geen tekstselectie of sleepgebaar. */
+.enhance-compare {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.enhance-compare .btn.is-active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}

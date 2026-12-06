@@ -1,0 +1,107 @@
+/* Stap 4 (Omgeving) en stap 5 (Compositie): galerijen en lijsten. */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gallery-card {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  align-content: start;
+  padding: 6px 6px 8px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+
+.gallery-card:hover:not(:disabled) {
+  background: var(--surface-3);
+  border-color: var(--text-muted);
+}
+
+.gallery-card.is-active {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.gallery-card:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.gallery-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 5px;
+  background: #000;
+  object-fit: cover;
+}
+
+.gallery-thumb-empty {
+  background: radial-gradient(circle, var(--surface-3) 0 30%, #000 70%);
+}
+
+.gallery-count {
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.template-pic {
+  display: block;
+  width: 100%;
+  height: 72px;
+}
+
+.template-pic .tp-canvas {
+  fill: #000;
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.template-pic .tp-iris {
+  fill: var(--accent);
+  fill-opacity: 0.75;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.template-pic .tp-pupil {
+  fill: #000;
+}
+
+.item-card {
+  padding: 4px 12px 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.item-card.is-off > .section > summary {
+  color: var(--text-muted);
+}
+
+.gradient-bar {
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.stop-card {
+  display: grid;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.file-input-hidden {
+  display: none;
+}
